@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    /* Palet utama */
+    --color-paper: #e9e2ff;
+    --color-pink: #ff5ca8;
+    --color-sun: #ffd93d;
+    --color-sky: #5cc8ff;
+    --color-lime: #b8f23a;
+
+    /* Warna lama dialihkan supaya halaman jurnal, galeri, akun, dan admin ikut berganti gaya */
+    --color-slate-300: #2d2745;
+    --color-slate-400: #544c70;
+    --color-slate-500: #6a6385;
+    --color-slate-700: #000000;
+    --color-slate-800: #d8ccff;
+    --color-slate-900: #ffffff;
+    --color-emerald-300: #0a6b38;
+    --color-emerald-400: #0b7d41;
+    --color-emerald-500: #b8f23a;
+    --color-red-300: #a30f2d;
+    --color-red-400: #d4183d;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+
+    body {
+        background-image: radial-gradient(rgb(0 0 0 / 0.13) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+    }
+
+    ::selection { background: var(--color-pink); color: #000; }
+
+    :focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+}
+
+/* ---------- Komponen baru (dipakai di layout, beranda, tentang, proyek) ---------- */
+@layer components {
+    .brut {
+        border: 2px solid #000;
+        box-shadow: 5px 5px 0 #000;
+    }
+
+    .bento {
+        display: block;
+        border: 2px solid #000;
+        border-radius: 1.75rem;
+        padding: 1.5rem;
+        box-shadow: 5px 5px 0 #000;
+        transition: translate 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.bento:hover { translate: -2px -2px; box-shadow: 8px 8px 0 #000; }
+    a.bento:active { translate: 3px 3px; box-shadow: 1px 1px 0 #000; }
+
+    .btn {
+        display: inline-block;
+        border: 2px solid #000;
+        border-radius: 0.9rem;
+        padding: 0.7rem 1.4rem;
+        font-weight: 700;
+        background: #fff;
+        box-shadow: 3px 3px 0 #000;
+        transition: translate 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { translate: -1px -1px; box-shadow: 5px 5px 0 #000; }
+    .btn:active { translate: 3px 3px; box-shadow: 0 0 0 #000; }
+    .btn-lime { background: var(--color-lime); }
+
+    .chip {
+        display: inline-block;
+        border: 2px solid #000;
+        border-radius: 9999px;
+        padding: 0.25rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    /* Stiker yang bisa digeser */
+    .sticker {
+        position: absolute;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0 #000;
+        transition: scale 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sticker.is-dragging {
+        scale: 1.07;
+        box-shadow: 9px 9px 0 #000;
+        cursor: grabbing;
+    }
+
+    /* Animasi pembuka halaman (hanya di beranda) */
+    .rise { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) backwards; }
+    .pop { animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) backwards; }
+
+    /* Pita berjalan */
+    .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 30s linear infinite;
+    }
+
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+@keyframes pop { from { opacity: 0; scale: 0.3; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise, .pop, .marquee-track { animation: none; }
+}
+
+/* ======================================================================
+   Penyesuaian otomatis untuk halaman lama (jurnal, galeri, akun, admin, login).
+   Aturan ini sengaja ditulis di luar @layer supaya menang atas class Tailwind.
+   ====================================================================== */
+main .border { border-width: 2px; }
+
+main [class*="border-slate-800"],
+main [class*="border-slate-700"] { border-color: #000; }
+
+main .border-t { border-top-width: 2px; }
+
+/* Kartu dan baris daftar */
+main .bg-slate-900:is(.rounded-lg, .rounded-xl) {
+    border: 2px solid #000;
+    border-radius: 1.25rem;
+    box-shadow: 4px 4px 0 #000;
+}
+
+main a.bg-slate-900:is(.rounded-lg, .rounded-xl) {
+    transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+main a.bg-slate-900:is(.rounded-lg, .rounded-xl):hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 #000;
+}
+
+/* Kolom isian */
+main :is(input, textarea, select)[class]:not([type="file"]) {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0.75rem;
+}
+
+main :is(input, textarea, select)[class]:focus-visible {
+    outline: 3px solid var(--color-pink);
+    outline-offset: 2px;
+}
+
+main :is(input, textarea)::placeholder { color: #7b7494; }
+
+/* Tombol hijau lama menjadi tombol lime, tombol garis menjadi tombol putih */
+main :is(a, button)[class*="bg-emerald-500"],
+main :is(a, button)[class*="border-slate-700"] {
+    border: 2px solid #000;
+    border-radius: 0.75rem;
+    box-shadow: 3px 3px 0 #000;
+    color: #000;
+    font-weight: 700;
+    transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+main :is(a, button)[class*="border-slate-700"] { background-color: #fff; }
+
+main :is(a, button)[class*="bg-emerald-500"]:hover,
+main :is(a, button)[class*="border-slate-700"]:hover {
+    translate: -1px -1px;
+    box-shadow: 5px 5px 0 #000;
+}
+
+main :is(a, button)[class*="bg-emerald-500"]:active,
+main :is(a, button)[class*="border-slate-700"]:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 #000;
+}
+
+/* Pesan sukses */
+main [class*="bg-emerald-500/10"] {
+    background-color: var(--color-lime);
+    border: 2px solid #000;
+    color: #000;
+    font-weight: 600;
+}
+
+/* Teks yang tadinya putih saat disentuh kursor */
+main .hover\:text-white:hover { color: #000; }
