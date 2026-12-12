@@ -10,25 +10,41 @@
         @csrf
         @method('PUT')
 
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2">
             <div>
                 <label class="block text-sm text-slate-400 mb-1">Tanggal</label>
                 <input type="date" name="tanggal" value="{{ old('tanggal', $trade->tanggal->format('Y-m-d')) }}"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 focus:outline-none focus:border-emerald-500">
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2">
                 @error('tanggal') <p class="mt-1 text-sm text-red-400">{{ $message }}</p> @enderror
             </div>
 
             <div>
+                <label class="block text-sm text-slate-400 mb-1">Akun</label>
+                <select name="funded_account_id" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2">
+                    <option value="">Tanpa akun</option>
+                    @foreach ($accounts as $a)
+                        <option value="{{ $a->id }}"
+                                @selected((string) old('funded_account_id', $trade->funded_account_id) === (string) $a->id)>
+                            {{ $a->nama }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('funded_account_id') <p class="mt-1 text-sm text-red-400">{{ $message }}</p> @enderror
+            </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
                 <label class="block text-sm text-slate-400 mb-1">Pair</label>
                 <input type="text" name="pair" value="{{ old('pair', $trade->pair) }}"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 focus:outline-none focus:border-emerald-500">
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2">
                 @error('pair') <p class="mt-1 text-sm text-red-400">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="block text-sm text-slate-400 mb-1">Hasil (%)</label>
+                <label class="block text-sm text-slate-400 mb-1">Hasil (USD, loss pakai tanda minus)</label>
                 <input type="number" step="0.01" name="hasil" value="{{ old('hasil', $trade->hasil) }}"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 focus:outline-none focus:border-emerald-500">
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2">
                 @error('hasil') <p class="mt-1 text-sm text-red-400">{{ $message }}</p> @enderror
             </div>
         </div>
@@ -36,7 +52,7 @@
         <div>
             <label class="block text-sm text-slate-400 mb-1">Catatan singkat (opsional)</label>
             <input type="text" name="catatan" value="{{ old('catatan', $trade->catatan) }}"
-                   class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 focus:outline-none focus:border-emerald-500">
+                   class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2">
             @error('catatan') <p class="mt-1 text-sm text-red-400">{{ $message }}</p> @enderror
         </div>
 

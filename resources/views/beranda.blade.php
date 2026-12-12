@@ -85,9 +85,9 @@
     <section class="mt-14 grid gap-5 md:grid-cols-6">
         <a href="/jurnal" class="bento bg-pink md:col-span-4">
             <p class="text-xl font-bold">Jurnal trading</p>
-            <p class="mt-8 text-6xl font-extrabold leading-none sm:text-7xl">
-                {{ $totalHasil > 0 ? '+' : '' }}{{ $totalHasil }}%
-            </p>
+            <p class="mt-8 text-5xl font-extrabold leading-none sm:text-6xl">
+                {{ $totalHasil < 0 ? '-' : ($totalHasil > 0 ? '+' : '') }}${{ number_format(abs($totalHasil), 2) }}
+        </p>
             <p class="mt-3 font-medium">total hasil dari {{ $jumlahTrade }} entri jurnal</p>
         </a>
 

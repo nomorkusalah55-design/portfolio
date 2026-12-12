@@ -30,6 +30,12 @@
             <p class="font-semibold">Kelola Sertifikat</p>
             <p class="text-sm text-slate-400">Tambah dan edit sertifikat</p>
         </a>
+
+        <a href="/admin/funded"
+            class="rounded-lg border border-slate-800 bg-slate-900 p-5 hover:border-emerald-500">
+            <p class="font-semibold">Kelola Akun Funded</p>
+            <p class="text-sm text-slate-400">Fase, nilai akun, dan status</p>
+        </a>
     </div>
 
     <form method="POST" action="/logout">

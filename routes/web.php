@@ -7,6 +7,7 @@ use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\TradeController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\FundedAccountController;
 use App\Models\Listing;
 use App\Models\Photo;
 
@@ -22,18 +23,7 @@ Route::get('/', function () {
 Route::view('/tentang', 'tentang');
 Route::view('/proyek', 'proyek');
 
-Route::get('/jurnal', function () {
-    $trades = Trade::orderBy('tanggal', 'desc')->get();
-
-    $jumlah = $trades->count();
-    $menang = $trades->where('hasil', '>', 0)->count();
-
-    return view('jurnal', [
-        'trades' => $trades,
-        'total' => $trades->sum('hasil'),
-        'winRate' => $jumlah > 0 ? round($menang / $jumlah * 100) : 0,
-    ]);
-});
+Route::get('/jurnal', [TradeController::class, 'publik']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
@@ -75,6 +65,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/sertifikat/{certificate}/edit', [CertificateController::class, 'edit']);
     Route::put('/admin/sertifikat/{certificate}', [CertificateController::class, 'update']);
     Route::delete('/admin/sertifikat/{certificate}', [CertificateController::class, 'destroy']);
+    Route::get('/admin/funded', [FundedAccountController::class, 'create']);
+    Route::post('/admin/funded', [FundedAccountController::class, 'store']);
+    Route::get('/admin/funded/{fundedAccount}/edit', [FundedAccountController::class, 'edit']);
+    Route::put('/admin/funded/{fundedAccount}', [FundedAccountController::class, 'update']);
+    Route::delete('/admin/funded/{fundedAccount}', [FundedAccountController::class, 'destroy']);
 });
 
 Route::get('/admin/jurnal/{trade}/edit', [TradeController::class, 'edit']);
